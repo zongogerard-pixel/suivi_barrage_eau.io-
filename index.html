@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord - Barrages du Burkina Faso</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-water"></i>
+                    <div class="logo-text">
+                        <h1>Tableau de Bord des Barrages</h1>
+                        <span>République du Burkina Faso</span>
+                    </div>
+                </div>
+                <div class="header-info">
+                    <div class="date" id="current-date"></div>
+                    <div class="status-indicator">
+                        <span class="live-dot"></span>
+                        <span>Données en temps réel</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" onclick="showTab('overview')">
+                <i class="fas fa-chart-line"></i> Vue d'ensemble
+            </button>
+            <button class="tab-btn" onclick="showTab('map')">
+                <i class="fas fa-map-marked-alt"></i> Carte interactive
+            </button>
+            <button class="tab-btn" onclick="showTab('details')">
+                <i class="fas fa-table"></i> Données détaillées
+            </button>
+            <button class="tab-btn" onclick="showTab('alerts')">
+                <i class="fas fa-exclamation-triangle"></i> Alertes 
+                <span class="alert-badge" id="alert-count">3</span>
+            </button>
+        </nav>
+
+        <!-- KPI Cards -->
+        <section class="kpi-section" id="overview">
+            <div class="kpi-grid">
+                <div class="kpi-card global">
+                    <div class="kpi-icon">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Taux Global</h3>
+                        <div class="kpi-value" id="global-rate">33.0%</div>
+                        <div class="kpi-subtitle">1 980 / 6 003 Mm³</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 33%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card critical">
+                    <div class="kpi-icon">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Barrages Critiques</h3>
+                        <div class="kpi-value" id="critical-count">3</div>
+                        <div class="kpi-subtitle">Seuil personnalisé dépassé</div>
+                        <div class="trend down">
+                            <i class="fas fa-arrow-down"></i> -2 vs hier
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card warning">
+                    <div class="kpi-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>En Alerte</h3>
+                        <div class="kpi-value" id="alert-count-card">5</div>
+                        <div class="kpi-subtitle">Surveillance renforcée</div>
+                        <div class="trend stable">
+                            <i class="fas fa-minus"></i> Stable
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card optimal">
+                    <div class="kpi-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <h3>Niveau Optimal</h3>
+                        <div class="kpi-value" id="optimal-count">6</div>
+                        <div class="kpi-subtitle">> 70% ou seuil alerte</div>
+                        <div class="trend up">
+                            <i class="fas fa-arrow-up"></i> +1 vs hier
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Vue d'ensemble -->
+            <div id="tab-overview" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="card full-width">
+                        <div class="card-header">
+                            <h2><i class="fas fa-chart-bar"></i> Tableau de Bord Principal</h2>
+                            <div class="card-actions">
+                                <button class="btn-icon" onclick="refreshData()">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                                <button class="btn-icon" onclick="downloadReport()">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <img src="assets/images/tableau_bord_barrages_bf_v2.png" 
+                                 alt="Tableau de bord principal" 
+                                 class="dashboard-img">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte -->
+            <div id="tab-map" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-map"></i> Carte Géographique Interactive</h2>
+                        <div class="legend">
+                            <span class="legend-item"><span class="dot critical"></span> Critique</span>
+                            <span class="legend-item"><span class="dot warning"></span> Alerte</span>
+                            <span class="legend-item"><span class="dot medium"></span> Moyen</span>
+                            <span class="legend-item"><span class="dot good"></span> Bon</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <img src="assets/images/carte_detaillee_barrages_bf.png" 
+                             alt="Carte détaillée des barrages" 
+                             class="map-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Détails -->
+            <div id="tab-details" class="tab-content">
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-database"></i> Données Détaillées avec Seuils</h2>
+                        <div class="filters">
+                            <select id="filter-status" onchange="filterTable()">
+                                <option value="all">Tous les statuts</option>
+                                <option value="critique">Critique</option>
+                                <option value="alerte">Alerte</option>
+                                <option value="moyen">Moyen</option>
+                                <option value="bon">Bon</option>
+                            </select>
+                            <input type="text" id="search-barrage" placeholder="Rechercher..." onkeyup="searchTable()">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <img src="assets/images/tableau_detail_seuils_bf.png" 
+                             alt="Tableau détaillé des seuils" 
+                             class="details-img">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alertes -->
+            <div id="tab-alerts" class="tab-content">
+                <div class="alerts-container">
+                    <div class="alert-summary">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Alertes Actives</h2>
+                        <p>3 barrages nécessitent une attention immédiate</p>
+                    </div>
+
+                    <div class="alert-cards">
+                        <div class="alert-card critical">
+                            <div class="alert-header">
+                                <span class="alert-level">CRITIQUE</span>
+                                <span class="alert-time">Il y a 2 heures</span>
+                            </div>
+                            <h3>Kompienga</h3>
+                            <div class="alert-metrics">
+                                <div class="metric">
+                                    <span class="label">Taux actuel:</span>
+                                    <span class="value critical">23.3%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Seuil critique:</span>
+                                    <span class="value">25%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Déficit:</span>
+                                    <span class="value deficit">-1.7 points</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn-details">Voir détails</button>
+                                <button class="btn-notify">Envoyer alerte</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-card critical">
+                            <div class="alert-header">
+                                <span class="alert-level">CRITIQUE</span>
+                                <span class="alert-time">Il y a 4 heures</span>
+                            </div>
+                            <h3>Liptougou</h3>
+                            <div class="alert-metrics">
+                                <div class="metric">
+                                    <span class="label">Taux actuel:</span>
+                                    <span class="value critical">14.9%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Seuil critique:</span>
+                                    <span class="value">15%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Déficit:</span>
+                                    <span class="value deficit">-0.1 points</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn-details">Voir détails</button>
+                                <button class="btn-notify">Envoyer alerte</button>
+                            </div>
+                        </div>
+
+                        <div class="alert-card critical">
+                            <div class="alert-header">
+                                <span class="alert-level">CRITIQUE</span>
+                                <span class="alert-time">Il y a 6 heures</span>
+                            </div>
+                            <h3>Moussodougou</h3>
+                            <div class="alert-metrics">
+                                <div class="metric">
+                                    <span class="label">Taux actuel:</span>
+                                    <span class="value critical">11.7%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Seuil critique:</span>
+                                    <span class="value">15%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="label">Déficit:</span>
+                                    <span class="value deficit">-3.3 points</span>
+                                </div>
+                            </div>
+                            <div class="alert-actions">
+                                <button class="btn-details">Voir détails</button>
+                                <button class="btn-notify">Envoyer alerte</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Ministère de l'Eau et de l'Assainissement</h4>
+                    <p>Burkina Faso</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: contact@hydraulique.gov.bf</p>
+                    <p>Tél: +226 25 30 00 00</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Dernière mise à jour</h4>
+                    <p id="last-update">25/03/2026 14:30</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 - Système de Surveillance des Barrages du Burkina Faso</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
